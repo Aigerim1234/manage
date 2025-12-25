@@ -1,0 +1,41 @@
+{% extends 'tasks/base.html' %}
+{% block content %}
+<div class="container">
+  <div class="card" style="max-width:720px; margin:0 auto;">
+    <h2 class="center">Редактировать задачу</h2>
+    <form method="post">
+        {% csrf_token %}
+        <label>Название:</label>
+        <input type="text" name="title" value="{{ task.title }}" required class="input truncate"><br>
+
+        <label>Описание:</label>
+        <textarea name="description" class="input">{{ task.description }}</textarea><br>
+
+        <div class="form-row">
+            <div class="col">
+                <label>Статус:</label>
+                <select name="status" class="input">
+                    <option value="new" {% if task.status == 'new' %}selected{% endif %}>Новая</option>
+                    <option value="in_progress" {% if task.status == 'in_progress' %}selected{% endif %}>В процессе</option>
+                    <option value="done" {% if task.status == 'done' %}selected{% endif %}>Завершена</option>
+                </select>
+            </div>
+            <div class="col">
+                <label>Категория:</label>
+                <select name="category" class="input">
+                    <option value="">Без категории</option>
+                    {% for cat in categories %}
+                    <option value="{{ cat.id }}" {% if task.category and task.category.id == cat.id %}selected{% endif %}>{{ cat.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <div class="hstack" style="justify-content:flex-end; margin-top:12px">
+            <a href="{% url 'task_list' %}" class="btn ghost">Отмена</a>
+            <button type="submit" class="btn">Сохранить</button>
+        </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

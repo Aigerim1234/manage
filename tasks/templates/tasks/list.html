@@ -1,0 +1,43 @@
+{% extends 'tasks/base.html' %}
+{% block content %}
+<div class="card">
+    <div class="hstack" style="justify-content:space-between; align-items:center">
+        <h2>Список задач</h2>
+        <div class="hstack">
+            <a href="{% url 'task_create' %}" class="btn">Добавить задачу</a>
+        </div>
+    </div>
+
+    <div class="table-responsive" style="margin-top:12px">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Название</th>
+                    <th>Статус</th>
+                    <th>Категория</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for task in tasks %}
+                <tr>
+                    <td class="truncate"><strong title="{{ task.title }}">{{ task.title }}</strong></td>
+                    <td>
+                        {% if task.status == 'new' %}Новая{% elif task.status == 'in_progress' %}В процессе{% elif task.status == 'done' %}Завершена{% else %}{{ task.status }}{% endif %}
+                    </td>
+                    <td>{% if task.category %}{{ task.category.name }}{% else %}Без категории{% endif %}</td>
+                    <td class="actions">
+                        <a href="{% url 'task_edit' task.id %}" class="btn ghost">Изменить</a>
+                        <a href="{% url 'task_delete' task.id %}" class="btn ghost">Удалить</a>
+                        <a href="{% url 'task_export_excel' task.id %}" class="btn">Excel</a>
+                        <a href="{% url 'task_export_pdf' task.id %}" class="btn">PDF</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="4">Задач нет</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
